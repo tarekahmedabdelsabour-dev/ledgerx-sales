@@ -31,6 +31,10 @@ DOCTYPES.append(dict(
 		C(),
 		F("main_warehouse", "Link", "Main Warehouse (loads come from here)", options="Warehouse"),
 		F("require_gps", "Check", "Require GPS at Check-in", default=1),
+		F("track_location", "Check", "Track Salesman Location During Work", default=0,
+			description="While the salesman screen is open, it sends the phone's position every few minutes. Tell your salesmen before you turn this on."),
+		F("ping_minutes", "Int", "Send Location Every (minutes)", default=3, depends_on="track_location"),
+		F("keep_location_days", "Int", "Keep Location History (days)", default=30, depends_on="track_location"),
 		F("max_visit_distance", "Int", "Allowed Distance from Customer (m)", default=300,
 			description="A check-in farther than this from the customer's saved location is flagged. 0 = off."),
 		S("Sales Rules"),
@@ -58,6 +62,8 @@ DOCTYPES.append(dict(
 			description="The user this salesman logs in with on the mobile screen (/salesman)."),
 		F("status", "Select", "Status", options="Active\nOn Leave\nInactive", default="Active", in_list_view=1,
 			in_standard_filter=1),
+		F("supervisor", "Link", "Supervisor", options="User", in_standard_filter=1,
+			description="The supervisor sees only his own salesmen (visits, cash, settlements and the live map). Give him the Sales Supervisor role."),
 		C(),
 		F("mobile_no", "Data", "Mobile No", options="Phone"),
 		F("employee", "Link", "Employee", options="Employee", description="HR link: used for commission payroll."),
@@ -141,6 +147,20 @@ DOCTYPES.append(dict(
 		F("notes", "Small Text", "Notes"),
 		F("request_id", "Data", "Request ID", hidden=1, read_only=1, no_copy=1, search_index=1),
 		COMPANY(hidden=1),
+	],
+))
+
+DOCTYPES.append(dict(
+	name="Salesman Location", autoname="hash", title_field="salesman", icon="fa fa-map-marker", perms="log",
+	search_fields="salesman", quick_entry=0, in_create=1,
+	fields=[
+		F("salesman", "Link", "Salesman", options="Salesman", reqd=1, read_only=1, in_list_view=1, in_standard_filter=1, search_index=1),
+		F("recorded_at", "Datetime", "Recorded At", reqd=1, read_only=1, in_list_view=1, search_index=1),
+		C(),
+		F("latitude", "Float", "Latitude", read_only=1, precision="6"),
+		F("longitude", "Float", "Longitude", read_only=1, precision="6"),
+		F("accuracy_m", "Int", "Accuracy (m)", read_only=1),
+		F("company", "Link", "Company", options="Company", hidden=1),
 	],
 ))
 

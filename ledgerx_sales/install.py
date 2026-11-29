@@ -2,7 +2,7 @@ import frappe
 from frappe.custom.doctype.custom_field.custom_field import create_custom_fields
 
 MODULE = "Field Sales"
-ROLES = ("Field Salesman",)
+ROLES = ("Field Salesman", "Sales Supervisor")
 
 TRACE = [
 	dict(fieldname="fs_section", fieldtype="Section Break", label="Field Sales", insert_after="project", collapsible=1),
@@ -31,7 +31,7 @@ CUSTOM_FIELDS = {
 def check_app_permission():
 	if frappe.session.user == "Administrator":
 		return True
-	return bool(set(frappe.get_roles()) & {"Sales Manager", "Sales User", "Accounts User", "System Manager"})
+	return bool(set(frappe.get_roles()) & {"Sales Manager", "Sales User", "Accounts User", "System Manager", "Sales Supervisor"})
 
 
 def after_install():

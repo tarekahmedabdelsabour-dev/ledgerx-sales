@@ -105,6 +105,14 @@ def _other_screen():
 	return None
 
 
+@frappe.whitelist(methods=["POST"])
+def ping_location(lat=None, lng=None, accuracy=None):
+	"""The salesman screen sends the phone position every few minutes while it is open (only when tracking is on)."""
+	from ledgerx_sales.utils import tracking
+
+	return tracking.store_ping(_salesman(), lat, lng, accuracy)
+
+
 @frappe.whitelist()
 def me():
 	sm = _salesman()
@@ -128,6 +136,7 @@ def me():
 		"currency": frappe.get_cached_value("Company", company, "default_currency"),
 		"can_credit": cint(sm.can_sell_on_credit), "max_discount": flt(sm.max_discount_percent),
 		"require_gps": cint(s.require_gps), "has_cash_account": bool(sm.cash_account),
+		"track": {"on": cint(s.track_location), "every": cint(s.ping_minutes) or 3},
 		"today": {"sales": flt(inv_day[0]), "invoices": cint(inv_day[1]), "collected": flt(pay_day),
 			"visits_total": cint(vis[0]), "visits_done": cint(vis[1] or 0), "stops": len(stops),
 			"stops_done": len([x for x in stops if x["visit_status"] == "Completed"])},

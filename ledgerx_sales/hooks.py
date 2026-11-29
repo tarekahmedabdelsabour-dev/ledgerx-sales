@@ -23,6 +23,17 @@ add_to_apps_screen = [
 
 # Customer form: shortcuts to the salesman's data
 doctype_js = {"Customer": "public/js/customer.js"}
+permission_query_conditions = {
+	"Salesman": "ledgerx_sales.utils.scope.cond_salesman",
+	"Sales Route": "ledgerx_sales.utils.scope.cond_sales_route",
+	"Route Visit": "ledgerx_sales.utils.scope.cond_route_visit",
+	"Van Stock Transfer": "ledgerx_sales.utils.scope.cond_van_stock_transfer",
+	"Salesman Cash Handover": "ledgerx_sales.utils.scope.cond_salesman_cash_handover",
+	"Salesman Settlement": "ledgerx_sales.utils.scope.cond_salesman_settlement",
+	"Salesman Location": "ledgerx_sales.utils.scope.cond_salesman_location",
+}
+has_permission = {dt: "ledgerx_sales.utils.scope.has_permission" for dt in (
+	"Salesman", "Sales Route", "Route Visit", "Van Stock Transfer", "Salesman Cash Handover", "Salesman Settlement", "Salesman Location")}
 
 after_install = "ledgerx_sales.install.after_install"
 after_migrate = "ledgerx_sales.install.after_migrate"
@@ -31,5 +42,6 @@ after_migrate = "ledgerx_sales.install.after_migrate"
 scheduler_events = {
 	"cron": {
 		"0 4 1 * *": ["ledgerx_sales.utils.hr_link.monthly_commissions"],
+		"30 3 * * *": ["ledgerx_sales.utils.tracking.purge_old"],
 	},
 }

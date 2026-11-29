@@ -10,6 +10,11 @@ class Salesman(Document):
 	def validate(self):
 		if self.user and frappe.db.exists("Salesman", {"user": self.user, "name": ["!=", self.name]}):
 			frappe.throw(_("User {0} is already linked to another salesman").format(self.user))
+		if self.supervisor:
+			if self.supervisor == self.user:
+				frappe.throw(_("A salesman cannot supervise himself"))
+			if "Sales Supervisor" not in frappe.get_roles(self.supervisor):
+				frappe.msgprint(_("Give {0} the Sales Supervisor role, or he will not see his salesmen.").format(self.supervisor), indicator="orange")
 		s = sales.settings()
 		self.company = self.company or s.company
 		self.cost_center = self.cost_center or s.cost_center

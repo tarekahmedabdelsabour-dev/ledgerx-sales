@@ -1,6 +1,6 @@
 {
  "actions": [],
- "creation": "2026-11-11 22:30:16.020734",
+ "creation": "2026-11-29 22:33:11.168355",
  "doctype": "DocType",
  "engine": "InnoDB",
  "field_order": [
@@ -11,6 +11,9 @@
   "column_break_1",
   "main_warehouse",
   "require_gps",
+  "track_location",
+  "ping_minutes",
+  "keep_location_days",
   "max_visit_distance",
   "section_break_2",
   "block_credit_over_limit",
@@ -63,6 +66,27 @@
    "fieldtype": "Check",
    "label": "Require GPS at Check-in",
    "default": 1
+  },
+  {
+   "fieldname": "track_location",
+   "fieldtype": "Check",
+   "label": "Track Salesman Location During Work",
+   "default": 0,
+   "description": "While the salesman screen is open, it sends the phone's position every few minutes. Tell your salesmen before you turn this on."
+  },
+  {
+   "fieldname": "ping_minutes",
+   "fieldtype": "Int",
+   "label": "Send Location Every (minutes)",
+   "default": 3,
+   "depends_on": "track_location"
+  },
+  {
+   "fieldname": "keep_location_days",
+   "fieldtype": "Int",
+   "label": "Keep Location History (days)",
+   "default": 30,
+   "depends_on": "track_location"
   },
   {
    "fieldname": "max_visit_distance",
@@ -134,7 +158,7 @@
   }
  ],
  "links": [],
- "modified": "2026-11-11 22:30:16.020734",
+ "modified": "2026-11-29 22:33:11.168355",
  "modified_by": "Administrator",
  "module": "Field Sales",
  "name": "Field Sales Settings",

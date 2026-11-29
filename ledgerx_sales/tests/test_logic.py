@@ -54,3 +54,24 @@ class TestLogic(unittest.TestCase):
 	def test_shortfalls(self):
 		s = L.stock_shortfalls([("A", 3), ("A", 4), ("B", 1)], {"A": 5, "B": 1})
 		self.assertEqual(s, [("A", 7, 5)])
+
+
+
+class TestTracking(unittest.TestCase):
+	def test_valid_coords(self):
+		self.assertTrue(L.valid_coords(30.04, 31.23))
+		self.assertFalse(L.valid_coords(0, 0))
+		self.assertFalse(L.valid_coords(91, 10))
+		self.assertFalse(L.valid_coords("x", 10))
+		self.assertFalse(L.valid_coords(float("nan"), 10))
+
+	def test_ping_due_and_freshness(self):
+		self.assertTrue(L.ping_due(None, 3))
+		self.assertFalse(L.ping_due(60, 3))
+		self.assertTrue(L.ping_due(150, 3))
+		self.assertEqual([L.freshness(3), L.freshness(30), L.freshness(500), L.freshness(None)], ["live", "recent", "stale", "none"])
+
+	def test_thin_keeps_ends(self):
+		t = L.thin(list(range(100)), 10)
+		self.assertEqual((len(t), t[0], t[-1]), (10, 0, 99))
+		self.assertEqual(L.thin([1, 2, 3], 10), [1, 2, 3])

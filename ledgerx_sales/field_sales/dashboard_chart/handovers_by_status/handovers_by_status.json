@@ -1,7 +1,7 @@
 {
  "chart_name": "Handovers by Status",
  "chart_type": "Group By",
- "creation": "2026-11-11 22:30:16.108373",
+ "creation": "2026-11-29 22:33:11.234442",
  "docstatus": 0,
  "doctype": "Dashboard Chart",
  "document_type": "Salesman Cash Handover",
@@ -12,7 +12,7 @@
  "idx": 0,
  "is_public": 1,
  "is_standard": 1,
- "modified": "2026-11-11 22:30:16.108373",
+ "modified": "2026-11-29 22:33:11.234442",
  "modified_by": "Administrator",
  "module": "Field Sales",
  "name": "Handovers by Status",

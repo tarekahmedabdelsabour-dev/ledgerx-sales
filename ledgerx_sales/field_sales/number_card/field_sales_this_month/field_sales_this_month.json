@@ -1,6 +1,6 @@
 {
  "aggregate_function_based_on": "grand_total",
- "creation": "2026-11-11 22:30:16.108373",
+ "creation": "2026-11-29 22:33:11.234442",
  "docstatus": 0,
  "doctype": "Number Card",
  "document_type": "Sales Invoice",
@@ -10,7 +10,7 @@
  "is_public": 1,
  "is_standard": 1,
  "label": "Field Sales This Month",
- "modified": "2026-11-11 22:30:16.108373",
+ "modified": "2026-11-29 22:33:11.234442",
  "modified_by": "Administrator",
  "module": "Field Sales",
  "name": "Field Sales This Month",

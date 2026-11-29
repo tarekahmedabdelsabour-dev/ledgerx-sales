@@ -15,6 +15,7 @@ STAMP = __import__("datetime").datetime.now().strftime("%Y-%m-%d %H:%M:%S.%f")  
 MODULES = [
 	("Field Sales", "truck", "field-sales-soft", [
 		("Salesman Screen", "/salesman", "URL", "smartphone"),
+		("Live Tracking", "/desk/salesman-tracking", "URL", "map"),
 		("Salesman", "Salesman", "DocType", "user-round"),
 		("Sales Route", "Sales Route", "DocType", "route"),
 		("Route Visit", "Route Visit", "DocType", "map-pin"),

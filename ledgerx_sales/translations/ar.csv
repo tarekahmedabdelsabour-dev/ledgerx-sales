@@ -1,10 +1,14 @@
 1-30 Days,1-30 يوم
 31-60 Days,31-60 يوم
 61-90 Days,61-90 يوم
+A closed day cannot be cancelled. Ask the system manager if it was entered by mistake.,لا يمكن إلغاء يوم مُقفل. اطلب من مدير النظام لو اتسجل بالغلط.
+A commission for this period was already created,تم إنشاء عمولة لهذه الفترة من قبل
 A confirmed handover cannot be deleted,لا يمكن حذف تسليم مؤكد
 A photo is required,الصورة مطلوبة
+A salesman cannot supervise himself,المندوب لا يشرف على نفسه
 Accounting,المحاسبة
 Accounting Not Configured,المحاسبة غير مضبوطة
+Accuracy (m),الدقة (متر)
 Active,نشط
 Active Salesmen,المندوبون النشطون
 Activity,النشاط
@@ -80,6 +84,7 @@ Difference,الفرق
 Distance (km),المسافة (كم)
 Distance from Customer (m),المسافة من العميل (متر)
 Driver,السائق
+Driver Screen,شاشة السائق
 Employee,الموظف
 Enter the deposit reference or attach the deposit slip photo,اكتب مرجع الإيداع أو أرفق صورة الإيصال
 Enter the rejection reason,أدخل سبب الرفض
@@ -95,6 +100,7 @@ Friday,الجمعة
 From,من
 From Warehouse,من مخزن
 General,عام
+"Give {0} the Sales Supervisor role, or he will not see his salesmen.",أعطِ {0} دور مشرف مبيعات، وإلا لن يرى مناديبه.
 Given on Credit,آجل
 HR,الموارد البشرية
 HR ,الموارد البشرية
@@ -119,11 +125,15 @@ Item,الصنف
 Item Name,اسم الصنف
 Items,الأصناف
 Journal Entry,قيد يومية
+Just now,الآن
+Keep Location History (days),مدة الاحتفاظ بسجل المواقع (يوم)
 Last Day Close,آخر إقفال يوم
 Latitude,خط العرض
 Link the salesman to an Employee first,اربط المندوب بموظف أولاً
+Live Tracking,التتبع المباشر
 Load,تحميل
 Load Requests,طلبات التحميل
+Location tracking is off. Visits still appear. Turn it on in Field Sales Settings.,تتبع الموقع مقفول. الزيارات لسه بتظهر. فعّله من إعدادات المبيعات الميدانية.
 Login User,مستخدم الدخول
 Longitude,خط الطول
 Main Warehouse (loads come from here),المخزن الرئيسي (التحميل منه)
@@ -135,6 +145,8 @@ Monday,الاثنين
 Monthly Sales Target,هدف المبيعات الشهري
 No Order,لا يوجد طلب
 No commission is due for this period,لا توجد عمولة مستحقة لهذه الفترة
+No position yet,لا يوجد موقع بعد
+No salesmen to show.,لا يوجد مناديب للعرض.
 No van warehouse is set for you,لا يوجد مخزن عربية مخصص لك
 Not Due,غير مستحق
 Not enough stock in the van: {0},الكمية غير كافية في العربية: {0}
@@ -154,6 +166,7 @@ Pending,قيد المراجعة
 Pending Cash Handovers,تسليمات نقدية معلّقة
 Pending Handover,تسليم معلّق
 Performance,الأداء
+Phone,الموبايل
 Photo is too large,الصورة كبيرة جدًا
 Planned,مخطط
 Please log in,يرجى تسجيل الدخول
@@ -162,7 +175,9 @@ Price List,قائمة الأسعار
 Productive Visits,زيارات مثمرة
 Qty,الكمية
 Receivables,المديونيات
+Recorded At,وقت التسجيل
 Reference,المرجع
+Refresh,تحديث
 Reject,رفض
 Rejected,مرفوض
 Rejection Reason,سبب الرفض
@@ -189,12 +204,14 @@ Sales,المبيعات
 Sales Invoice,فاتورة مبيعات
 Sales Route,خط سير
 Sales Rules,قواعد البيع
+Sales Supervisor,مشرف مبيعات
 Sales Today,مبيعات اليوم
 Sales Total,إجمالي المبيعات
 Salesman,مندوب مبيعات
 Salesman Cash Account,حساب نقدية المندوب
 Salesman Cash Handover,تسليم نقدية المندوب
 Salesman Cash Position,مركز نقدية المندوبين
+Salesman Location,موقع المندوب
 Salesman Name,اسم المندوب
 Salesman Performance,أداء المندوبين
 Salesman Receivables,مديونيات المندوبين
@@ -204,6 +221,7 @@ Salesman {0} has no cash account. Open the salesman and press Create Accounts.,�
 Salesman {0} has no van warehouse,المندوب {0} ليس له مخزن عربية
 Saturday,السبت
 Selling Rules,قواعد البيع
+Send Location Every (minutes),إرسال الموقع كل (دقيقة)
 Set the cashier account in Field Sales Settings and create the salesman's cash account.,حدّد حساب الخزينة في إعدادات المبيعات الميدانية وأنشئ حساب نقدية المندوب.
 Set the commission salary component in Field Sales Settings,حدّد مكوّن راتب العمولة في إعدادات المبيعات الميدانية
 Set the default bank account in Field Sales Settings,حدّد الحساب البنكي الافتراضي في إعدادات المبيعات الميدانية
@@ -222,6 +240,7 @@ Stock Lines,أسطر الجرد
 Stop Order,ترتيب المحطة
 Stops,المحطات
 Sunday,الأحد
+Supervisor,المشرف
 System Qty,كمية النظام
 Target %,نسبة الهدف %
 Target and Commission,الهدف والعمولة
@@ -232,9 +251,11 @@ The customer has no saved location yet. Save it from the customer screen.,الع
 The day of {0} is already closed for this salesman ({1}),يوم {0} مقفل بالفعل لهذا المندوب ({1})
 The paid amount cannot exceed the invoice total ({0}),المبلغ المدفوع لا يمكن أن يزيد عن إجمالي الفاتورة ({0})
 The salesman's cash account holds less than this amount,حساب نقدية المندوب به أقل من هذا المبلغ
+This customer already has a saved location. Ask the sales manager to change it.,هذا العميل له موقع محفوظ بالفعل. اطلب من مدير المبيعات تغييره.
 Thursday,الخميس
 To,إلى
 To Warehouse,إلى مخزن
+Track Salesman Location During Work,تتبع موقع المندوب أثناء العمل
 Transfer Type,نوع التحويل
 Tuesday,الثلاثاء
 Turn on the location to check in,فعّل الموقع لتسجيل الحضور
@@ -257,12 +278,11 @@ Visits Today,زيارات اليوم
 Visits by Outcome,الزيارات حسب النتيجة
 Warehouse,المخزن
 Wednesday,الأربعاء
+You are not one of this supervisor's salesmen,هذا المندوب ليس من مندوبيك
 You are {0} m away from the customer's location,أنت على بعد {0} متر من موقع العميل
+You can only see your own figures,يمكنك رؤية أرقامك أنت فقط
 You cannot sell on credit. Collect the full amount.,لا يمكنك البيع الآجل. حصّل المبلغ كاملاً.
 Your user ({0}) is not linked to an active salesman. Ask the sales manager.,المستخدم ({0}) غير مرتبط بمندوب نشط. اطلب من مدير المبيعات.
-"Salesman Screen","شاشة المندوب"
-"Driver Screen","شاشة السائق"
-A commission for this period was already created,تم إنشاء عمولة هذه الفترة من قبل
-You can only see your own figures,تستطيع رؤية أرقامك أنت فقط
-This customer already has a saved location. Ask the sales manager to change it.,هذا العميل له موقع محفوظ بالفعل. اطلب من مدير المبيعات تغييره.
-A closed day cannot be cancelled. Ask the system manager if it was entered by mistake.,لا يمكن إلغاء يوم مُغلق. اطلب من مدير النظام إذا أُدخل بالخطأ.
+{0} d ago,منذ {0} يوم
+{0} h ago,منذ {0} ساعة
+{0} min ago,منذ {0} دقيقة

@@ -9,8 +9,8 @@
    "label": "Visits by Outcome"
   }
  ],
- "content": "[{\"id\": \"76b533239b\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Field Sales</b></span>\", \"col\": 12}}, {\"id\": \"12e4392e77\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Field Sales per Month\", \"col\": 6}}, {\"id\": \"c5299bfe47\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Visits by Outcome\", \"col\": 6}}, {\"id\": \"c845e5b2b8\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Sales Today\", \"col\": 3}}, {\"id\": \"048659d06b\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Field Sales This Month\", \"col\": 3}}, {\"id\": \"3b25a0bb5a\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Pending Cash Handovers\", \"col\": 3}}, {\"id\": \"124054b262\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Visits Today\", \"col\": 3}}, {\"id\": \"8d853ca23e\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Salesman Screen\", \"col\": 3}}, {\"id\": \"a937bdfa59\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Salesman\", \"col\": 3}}, {\"id\": \"b319d51aec\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Sales Route\", \"col\": 3}}, {\"id\": \"3be1d1b5d1\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Route Visit\", \"col\": 3}}, {\"id\": \"4bec85e97e\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Van Stock Transfer\", \"col\": 3}}, {\"id\": \"2cc88fea0d\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Salesman Cash Handover\", \"col\": 3}}, {\"id\": \"dd9094ea0f\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Salesman Settlement\", \"col\": 3}}, {\"id\": \"51cefa7478\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Salesman Receivables\", \"col\": 3}}, {\"id\": \"f7bd870ce0\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Salesman Cash Position\", \"col\": 3}}, {\"id\": \"2c0084a4ff\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Salesman Performance\", \"col\": 3}}, {\"id\": \"01c0d73fab\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Field Sales Settings\", \"col\": 3}}]",
- "creation": "2026-11-11 22:30:16.108373",
+ "content": "[{\"id\": \"5775a9336a\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Field Sales</b></span>\", \"col\": 12}}, {\"id\": \"9d5d31d143\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Field Sales per Month\", \"col\": 6}}, {\"id\": \"409ff6639e\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Visits by Outcome\", \"col\": 6}}, {\"id\": \"7d1824eca5\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Sales Today\", \"col\": 3}}, {\"id\": \"9605af45a8\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Field Sales This Month\", \"col\": 3}}, {\"id\": \"f01cf68278\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Pending Cash Handovers\", \"col\": 3}}, {\"id\": \"3244f4710a\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Visits Today\", \"col\": 3}}, {\"id\": \"21cc58d146\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Salesman Screen\", \"col\": 3}}, {\"id\": \"cd02af0db4\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Live Tracking\", \"col\": 3}}, {\"id\": \"b1df8101d7\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Salesman\", \"col\": 3}}, {\"id\": \"fc864a9614\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Sales Route\", \"col\": 3}}, {\"id\": \"d9fabb1549\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Route Visit\", \"col\": 3}}, {\"id\": \"3919d835bd\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Van Stock Transfer\", \"col\": 3}}, {\"id\": \"b50018b50e\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Salesman Cash Handover\", \"col\": 3}}, {\"id\": \"2517bcac15\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Salesman Settlement\", \"col\": 3}}, {\"id\": \"678391bd24\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Salesman Receivables\", \"col\": 3}}, {\"id\": \"05a19adbca\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Salesman Cash Position\", \"col\": 3}}, {\"id\": \"1b643ad993\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Salesman Performance\", \"col\": 3}}, {\"id\": \"8c78f49add\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Field Sales Settings\", \"col\": 3}}]",
+ "creation": "2026-11-29 22:33:11.234442",
  "custom_blocks": [],
  "docstatus": 0,
  "doctype": "Workspace",
@@ -21,7 +21,7 @@
  "is_hidden": 0,
  "label": "Field Sales",
  "links": [],
- "modified": "2026-11-11 22:30:16.108373",
+ "modified": "2026-11-29 22:33:11.234442",
  "modified_by": "Administrator",
  "module": "Field Sales",
  "name": "Field Sales",
@@ -54,6 +54,11 @@
    "label": "Salesman Screen",
    "type": "URL",
    "url": "/salesman"
+  },
+  {
+   "label": "Live Tracking",
+   "type": "URL",
+   "url": "/desk/salesman-tracking"
   },
   {
    "doc_view": "List",

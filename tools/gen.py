@@ -68,18 +68,21 @@ def build_fields(items):
 
 PERMS = {
 	"master": [
+		("Sales Supervisor", "r_rep_prt"),
 		("Sales Manager", "cr_w_d_exp_rep_prt_eml_shr"),
 		("System Manager", "cr_w_d_exp_rep_prt_eml_shr"),
 		("Sales User", "r_rep_prt"),
 		("Accounts User", "r_rep"),
 	],
 	"ops": [
+		("Sales Supervisor", "r_rep_prt"),
 		("Sales Manager", "cr_w_d_exp_rep_prt_eml_shr_sub_can_amd"),
 		("System Manager", "cr_w_d_exp_rep_prt_eml_shr_sub_can_amd"),
 		("Sales User", "r_w_cr_rep_prt_sub"),
 		("Accounts User", "r_rep_prt"),
 	],
 	"ops_nosubmit": [
+		("Sales Supervisor", "r_rep_prt"),
 		("Sales Manager", "cr_w_d_exp_rep_prt_eml_shr"),
 		("System Manager", "cr_w_d_exp_rep_prt_eml_shr"),
 		("Sales User", "r_w_cr_rep_prt"),
@@ -88,6 +91,12 @@ PERMS = {
 	"settings": [
 		("Sales Manager", "r_w"),
 		("System Manager", "r_w"),
+	],
+	"log": [
+		("Sales Supervisor", "r_rep"),
+		("Sales Manager", "r_rep_d"),
+		("System Manager", "r_rep_d"),
+		("Accounts User", "r_rep"),
 	],
 	"child": [],
 }

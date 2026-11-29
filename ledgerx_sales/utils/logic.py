@@ -123,3 +123,37 @@ def visit_outcome(sale, collected):
 	if collected:
 		return "Collection"
 	return "No Order"
+
+
+def valid_coords(lat, lng):
+	"""True for a usable GPS point: numbers in range and not the (0, 0) a failed fix reports."""
+	try:
+		lat, lng = float(lat), float(lng)
+	except (TypeError, ValueError):
+		return False
+	if lat != lat or lng != lng or abs(lat) > 90 or abs(lng) > 180:
+		return False
+	return not (lat == 0 and lng == 0)
+
+
+def ping_due(last_seconds_ago, minutes):
+	"""A new position is stored when none exists or the last one is at least ~80% of the interval old (clock and network jitter)."""
+	if last_seconds_ago is None:
+		return True
+	return last_seconds_ago >= max(1, int(minutes or 3)) * 60 * 0.8
+
+
+def freshness(minutes_ago):
+	"""Colour class of a last-seen position: live (< 10 min), recent (< 60), stale."""
+	if minutes_ago is None:
+		return "none"
+	return "live" if minutes_ago < 10 else ("recent" if minutes_ago < 60 else "stale")
+
+
+def thin(points, limit):
+	"""Keep at most `limit` points of a track, always keeping the first and the last."""
+	n = len(points)
+	if limit < 2 or n <= limit:
+		return list(points)
+	step = (n - 1) / (limit - 1)
+	return [points[round(i * step)] for i in range(limit)]
