@@ -57,7 +57,7 @@ body{background:var(--bg,#f4f6f8)}
  var QK="lxs_queue_v1", LOADERR=null;
  var $=function(i){return document.getElementById(i)};
  function esc(s){var d=document.createElement("div");d.textContent=s==null?"":s;return d.innerHTML}
- function money(n){return (Number(n)||0).toLocaleString("ar-EG",{maximumFractionDigits:2})}
+ function money(n){return (Number(n)||0).toLocaleString("ar-EG-u-nu-latn",{maximumFractionDigits:2})}
  function m2(n){return money(n)+" "+(ME?ME.currency:"")}
  function rid(){return "r"+Date.now().toString(36)+Math.random().toString(36).slice(2,8)}
  var ST={Planned:["لم تتم","w"],"Checked In":["داخل الزيارة","g"],Completed:["تمت","g"],Skipped:["تم التخطي","r"]};
