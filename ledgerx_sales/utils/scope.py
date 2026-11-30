@@ -48,13 +48,14 @@ def query_conditions(user=None, doctype=None):
 
 
 def has_permission(doc, ptype=None, user=None, **kwargs):
-	"""Deny a supervisor access to a row of a salesman he does not supervise. Never grants anything."""
+	"""Deny a supervisor access to a row of a salesman he does not supervise. Never grants anything.
+	Frappe 16 treats None as a denial: True means "no objection", the role permissions still decide."""
 	user = user or frappe.session.user
 	if not _is_limited_supervisor(user):
-		return None
+		return True
 	salesman = doc.name if doc.doctype == "Salesman" else doc.get("salesman")
 	if salesman and salesman in supervised(user):
-		return None
+		return True
 	return False
 
 
