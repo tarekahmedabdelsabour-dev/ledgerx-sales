@@ -22,7 +22,7 @@ class SalesmanCashHandover(Document):
 		if self.status == "Pending" and flt(self.amount) > flt(sales.cash_in_hand(self.salesman)) + 0.005 and self.is_new():
 			frappe.throw(_("The amount is more than the cash in the salesman's hands ({0})").format(self.cash_in_hand))
 
-	@frappe.whitelist()
+	@frappe.whitelist(methods=["POST"])
 	def confirm(self):
 		"""The cashier / accountant confirms receipt: posts the journal entry."""
 		frappe.only_for(("Sales Manager", "Accounts User", "System Manager"))
@@ -36,7 +36,7 @@ class SalesmanCashHandover(Document):
 		self.save(ignore_permissions=True)
 		return self.journal_entry
 
-	@frappe.whitelist()
+	@frappe.whitelist(methods=["POST"])
 	def reject(self, reason):
 		frappe.only_for(("Sales Manager", "Accounts User", "System Manager"))
 		if self.status != "Pending":

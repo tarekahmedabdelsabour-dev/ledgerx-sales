@@ -42,7 +42,7 @@ class Salesman(Document):
 			u.append("roles", {"role": sales.SALESMAN_ROLE})
 			u.save(ignore_permissions=True)
 
-	@frappe.whitelist()
+	@frappe.whitelist(methods=["POST"])
 	def create_accounts(self):
 		"""Create the van warehouse and the personal cash account if they are missing."""
 		frappe.only_for(("Sales Manager", "System Manager"))
