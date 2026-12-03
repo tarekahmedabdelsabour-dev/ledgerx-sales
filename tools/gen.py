@@ -113,6 +113,8 @@ def build_perms(kind):
 		p = {"role": role}
 		for c in codes.split("_"):
 			p[KEYS[c]] = 1
+		if any(p.get(k) for k in ("write", "create", "submit")):
+			p["read"] = 1  # a role that can change a document must be able to open it
 		out.append(dict(sorted(p.items())))
 	return out
 
