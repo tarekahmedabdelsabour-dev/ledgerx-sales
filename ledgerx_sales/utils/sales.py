@@ -105,17 +105,53 @@ def price_list_rate(item, price_list, uom=None):
 	return flt(frappe.db.get_value("Item", item, "standard_rate"))
 
 
-def default_taxes(si):
+def _default_taxes_for(company):
+	"""{"taxes_and_charges": template, "taxes": [rows]} of the company's default sales tax template, or {}.
+
+	ERPNext moved this helper between versions: use the service function when it exists, otherwise read the default
+	template and expand it with the long-standing accounts_controller helper.
+	"""
+	template = "Sales Taxes and Charges Template"
 	try:
 		from erpnext.accounts.services.taxes import _get_default_taxes_and_charges
 
-		d = _get_default_taxes_and_charges("Sales Taxes and Charges Template", company=si.company)
+		return _get_default_taxes_and_charges(template, company=company) or {}
+	except ImportError:
+		pass
+	name = frappe.db.get_value(template, {"is_default": 1, "company": company, "disabled": 0}, "name")
+	if not name:
+		return {}
+	from erpnext.controllers.accounts_controller import get_taxes_and_charges
+
+	return {"taxes_and_charges": name, "taxes": get_taxes_and_charges(template, name)}
+
+
+def default_taxes(si):
+	try:
+		d = _default_taxes_for(si.company)
 		if d and d.get("taxes_and_charges") and not si.get("taxes"):
 			si.taxes_and_charges = d["taxes_and_charges"]
 			for t in d.get("taxes") or []:
 				si.append("taxes", t)
 	except Exception:
 		frappe.log_error(title="Field Sales: default taxes")
+
+
+def check_default_taxes(company=None):
+	"""Diagnostic for `bench execute`: does the default sales tax come through on this site?
+
+	bench --site mysite.localhost execute ledgerx_sales.utils.sales.check_default_taxes
+	"""
+	company = company or frappe.db.get_single_value("Global Defaults", "default_company")
+	try:
+		from erpnext.accounts.services.taxes import _get_default_taxes_and_charges  # noqa: F401
+		path = "erpnext.accounts.services.taxes"
+	except ImportError:
+		path = "fallback (accounts_controller.get_taxes_and_charges)"
+	d = _default_taxes_for(company)
+	out = {"company": company, "helper_used": path, "default_template": d.get("taxes_and_charges"), "tax_rows": len(d.get("taxes") or [])}
+	print(out)
+	return out
 
 
 def make_payment_entry(salesman, customer, amount, mode, allocations, posting_date=None, reference_no=None,
