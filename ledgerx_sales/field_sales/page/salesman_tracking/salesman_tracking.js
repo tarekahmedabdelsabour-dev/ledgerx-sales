@@ -72,8 +72,11 @@ frappe.pages["salesman-tracking"].on_page_load = function (wrapper) {
 		});
 	}
 
+	// another script may define a global `L` that is not Leaflet: test for the real thing
+	function has_leaflet() { return !!(window.L && typeof window.L.map === "function" && typeof window.L.tileLayer === "function"); }
+
 	function start() {
-		if (map || !window.L) return;
+		if (map || !has_leaflet()) return;
 		map = L.map($(wrapper).find(".lt-map")[0]).setView([30.04, 31.23], 6);
 		L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: "&copy; OpenStreetMap" }).addTo(map);
 		layer = L.layerGroup().addTo(map);
@@ -89,10 +92,10 @@ frappe.pages["salesman-tracking"].on_page_load = function (wrapper) {
 	$("<link rel='stylesheet'>").attr("href", LEAFLET + "leaflet.min.css").appendTo("head");
 	refresh();
 	timer = setInterval(() => { if (!document.hidden && date.get_value() === frappe.datetime.get_today()) refresh(); }, 60000);
-	if (window.L) start();
+	if (has_leaflet()) start();
 	else {
 		frappe.require(LEAFLET + "leaflet.min.js", start);
-		setTimeout(() => { if (!window.L) map_unavailable(); }, 8000);
+		setTimeout(() => { if (!has_leaflet()) map_unavailable(); }, 8000);
 	}
 	$(wrapper).on("hide", () => timer && clearInterval(timer));
 	$(wrapper).on("show", () => { if (map) { setTimeout(() => map.invalidateSize(), 50); refresh(); } });
