@@ -286,3 +286,4 @@ Your user ({0}) is not linked to an active salesman. Ask the sales manager.,ال
 {0} d ago,منذ {0} يوم
 {0} h ago,منذ {0} ساعة
 {0} min ago,منذ {0} دقيقة
+The map could not be loaded (the street tiles need internet access to tile.openstreetmap.org). The list on the side still works.,تعذّر تحميل الخريطة (صور الشوارع تحتاج اتصالًا بالإنترنت بالموقع tile.openstreetmap.org). القائمة على الجانب تعمل كالمعتاد.
