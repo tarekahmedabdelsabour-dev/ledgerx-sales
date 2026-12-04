@@ -65,6 +65,7 @@ frappe.pages["salesman-tracking"].on_page_load = function (wrapper) {
 	function refresh() {
 		frappe.call({ method: "ledgerx_sales.api.tracking.board", args: { date: date.get_value(), salesman: picked || undefined } }).then((r) => {
 			data = r.message;
+			if (!data) return;
 			$(wrapper).find(".lt-note").text(data.tracking_on ? "" : __("Location tracking is off. Visits still appear. Turn it on in Field Sales Settings."));
 			list();
 			draw();
@@ -72,15 +73,27 @@ frappe.pages["salesman-tracking"].on_page_load = function (wrapper) {
 	}
 
 	function start() {
+		if (map || !window.L) return;
 		map = L.map($(wrapper).find(".lt-map")[0]).setView([30.04, 31.23], 6);
 		L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: "&copy; OpenStreetMap" }).addTo(map);
 		layer = L.layerGroup().addTo(map);
-		refresh();
-		timer = setInterval(() => { if (!document.hidden && date.get_value() === frappe.datetime.get_today()) refresh(); }, 60000);
+		draw();
+	}
+
+	// The list and the numbers do not wait for the map: the map library comes from the internet and may be blocked.
+	function map_unavailable() {
+		if (map) return;
+		$(wrapper).find(".lt-map").html('<div class="text-muted" style="padding:24px">' + __("The map could not be loaded (it needs internet access to cdnjs.cloudflare.com and tile.openstreetmap.org). The list on the side still works.") + "</div>");
 	}
 
 	$("<link rel='stylesheet'>").attr("href", LEAFLET + "leaflet.min.css").appendTo("head");
-	frappe.require(LEAFLET + "leaflet.min.js", start);
+	refresh();
+	timer = setInterval(() => { if (!document.hidden && date.get_value() === frappe.datetime.get_today()) refresh(); }, 60000);
+	if (window.L) start();
+	else {
+		frappe.require(LEAFLET + "leaflet.min.js", start);
+		setTimeout(() => { if (!window.L) map_unavailable(); }, 8000);
+	}
 	$(wrapper).on("hide", () => timer && clearInterval(timer));
 	$(wrapper).on("show", () => { if (map) { setTimeout(() => map.invalidateSize(), 50); refresh(); } });
 };
