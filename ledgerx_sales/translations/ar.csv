@@ -287,3 +287,13 @@ Your user ({0}) is not linked to an active salesman. Ask the sales manager.,ال
 {0} h ago,منذ {0} ساعة
 {0} min ago,منذ {0} دقيقة
 The map could not be loaded (the street tiles need internet access to tile.openstreetmap.org). The list on the side still works.,تعذّر تحميل الخريطة (صور الشوارع تحتاج اتصالًا بالإنترنت بالموقع tile.openstreetmap.org). القائمة على الجانب تعمل كالمعتاد.
+A check-in farther than this from the customer's saved location is flagged. 0 = off.,تسجيل الحضور الأبعد من هذه المسافة عن موقع العميل المحفوظ يُعلَّم. 0 = متوقف.
+Collected cash accumulates here until he hands it over.,النقدية المحصّلة تتجمع هنا حتى يسلّمها المندوب.
+Each salesman gets his own cash account under this group (an asset group such as Cash In Hand).,كل مندوب يأخذ حساب نقدية خاصاً تحت هذه المجموعة (مجموعة أصول مثل النقدية بالصندوق).
+"Fleet link: if he also drives, start and end of day record the odometer.",ربط الأسطول: إذا كان يقود أيضاً، تسجل بداية ونهاية اليوم قراءة العداد.
+HR link: used for commission payroll.,ربط الموارد البشرية: يُستخدم في رواتب العمولات.
+Load: main warehouse to the van. Return: van back to the main warehouse.,تحميل: من المخزن الرئيسي إلى السيارة. إرجاع: من السيارة إلى المخزن الرئيسي.
+The stock he carries in the vehicle.,المخزون الذي يحمله في السيارة.
+"The supervisor sees only his own salesmen (visits, cash, settlements and the live map). Give him the Sales Supervisor role.",المشرف يرى مندوبيه فقط (الزيارات والنقدية والتسويات والخريطة المباشرة). أعطه دور مشرف المبيعات.
+The user this salesman logs in with on the mobile screen (/salesman).,المستخدم الذي يدخل به المندوب على شاشة الموبايل (/salesman).
+"While the salesman screen is open, it sends the phone's position every few minutes. Tell your salesmen before you turn this on.",أثناء فتح شاشة المندوب يُرسل موقع الهاتف كل بضع دقائق. أخبر مندوبيك قبل تشغيل هذا.
